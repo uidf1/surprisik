@@ -1,0 +1,415 @@
+body{
+    background: linear-gradient(135deg, #FFF0F5 100%, #FADADD 100%);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0); /* Начальная позиция */
+  }
+  40% {
+    transform: translateY(-10px); /* Прыжок вверх на 10 пикселей */
+  }
+  60% {
+    transform: translateY(-5px); /* Небольшой подскок */
+  }
+}
+
+
+.text-milo{
+  font-family: "Great Vibes", cursive;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 36px;
+  text-align: center;
+}
+
+
+.main-shelf {
+    display: flex;             /* Включаем режим Flexbox */
+    flex-direction: row;       /* Выстраиваем 3 наши коробки в один ряд (в строку) */
+    justify-content: center;   /* Центрируем всё по горизонтали */
+    align-items: center;       /* Выравниваем всё по вертикали (чтобы текст и фотки были на одной линии) */
+    gap: 50px;                 /* Делаем одинаковое расстояние между фотками и текстом */
+    min-height: 100vh;         /* Растягиваем на всю высоту экрана */
+}
+
+/* Настраиваем центральную коробку (чтобы текст и стрелки шли сверху вниз) */
+.center-box {
+    display: flex;
+    flex-direction: column;    /* Внутри центра текст и стрелки идут друг под другом (колонкой) */
+    align-items: center;       /* Центрируем текст и стрелки */
+}
+
+.photo-box img {
+    background-color: white;
+    padding: 15px 15px 50px 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+}
+
+/* Наклоняем левую влево */
+.photo-box img {
+    transform: rotate(-3deg);
+}
+
+/* Наклоняем правую вправо */
+.right-photo img {
+    transform: rotate(3deg);
+}
+
+/* Анимация при наведении мышки работает на 100% площади! */
+.photo-box img:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+.first-arrow{
+    stroke: #c25ba8;
+    width: 80px;
+    animation: bounce 2s infinite;
+}
+
+.second-arrow{
+    stroke: #c25ba8;
+    width: 80px;
+    animation: bounce 2s infinite;
+}
+
+.third-arrow{
+    stroke: #c25ba8;
+    width: 80px;
+    animation: bounce 2s infinite;
+}
+
+.gallery-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Красивый заголовок */
+.gallery-title {
+    font-family: "Great Vibes", cursive;
+    font-size: 48px;
+    color: #c25ba8;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Умная сетка для фоток */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap; /* МАГИЯ: если фоткам тесно, они падают на новый ряд */
+    justify-content: center;
+    gap: 40px; /* Расстояние между фотками */
+    max-width: 1400px; /* Ограничиваем ширину, чтобы они не разлетались по краям монитора */
+}
+
+/* Стиль полароида для галереи (чуть меньше размером) */
+.photo-card img {
+    width: 220px;
+    background-color: white;
+    padding: 10px 10px 40px 10px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* Чередуем наклон: нечетные фотки влево, четные вправо */
+.photo-card:nth-child(odd) img {
+    transform: rotate(-3deg);
+}
+.photo-card:nth-child(even) img {
+    transform: rotate(3deg);
+}
+
+/* При наведении выравниваем и увеличиваем */
+.photo-card img:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+    position: relative;
+}
+
+
+.solo-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+    /* Если хочешь, чтобы фон этого блока немного отличался от верхнего, 
+       можно добавить сюда легкий цвет, например: 
+       background-color: rgba(255, 255, 255, 0.3); */
+}
+
+/* Заголовок для соло-блока */
+.solo-title {
+    font-family: "Great Vibes", cursive;
+    font-size: 48px;
+    color: #c25ba8;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Сетка для соло-фоток */
+.solo-grid {
+    display: flex;
+    flex-wrap: wrap; /* Все так же переносим фотки на новую строку */
+    justify-content: center;
+    gap: 50px; /* Сделали отступы чуть больше */
+    max-width: 1200px;
+}
+
+/* Стиль полароида для соло-фото (фотографии покрупнее) */
+.solo-card img {
+    width: 280px; /* Сделали шире, чем в совместной галерее (там было 220px) */
+    background-color: white;
+    padding: 12px 12px 45px 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border-radius: 4px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Чередуем наклон, но в другую сторону для разнообразия */
+.solo-card:nth-child(odd) img {
+    transform: rotate(4deg);
+}
+.solo-card:nth-child(even) img {
+    transform: rotate(-4deg);
+}
+
+/* Эффект при наведении мышки */
+.solo-card img:hover {
+    transform: scale(1.12) rotate(0deg); /* Чуть сильнее увеличиваем */
+    box-shadow: 0 15px 30px rgba(194, 91, 168, 0.3); /* Добавили розовую тень при наведении! */
+    z-index: 10;
+    position: relative;
+}
+
+
+.timer-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрируем ровно по середине экрана */
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Главный заголовок экрана */
+.timer-main-title {
+    font-family: "Great Vibes", cursive;
+    font-size: 56px;
+    color: #c25ba8;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Главная полупрозрачная карточка (Эффект стекла) */
+#timer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4); /* Полупрозрачный белый */
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(194, 91, 168, 0.15); /* Легкая розовая тень */
+    backdrop-filter: blur(5px); /* Слегка размывает фон под карточкой */
+}
+
+/* Подзаголовок обычным шрифтом */
+.timer-subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px; /* Расширяем расстояние между буквами для стиля */
+}
+
+/* Контейнер для самих квадратиков времени */
+.timer-blocks {
+    display: flex;
+    gap: 30px; /* Расстояние между квадратами */
+    flex-wrap: wrap; /* Если экран узкий (телефон), они перенесутся вниз */
+    justify-content: center;
+}
+
+/* Белые квадратики с цифрами */
+.time-box {
+    background-color: white;
+    width: 110px; /* Делаем их ровными квадратами */
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Мягкая серая тень */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Легкая анимация при наведении на квадратик */
+.time-box:hover {
+    transform: translateY(-8px); /* Квадратик тянется вверх */
+    box-shadow: 0 12px 25px rgba(194, 91, 168, 0.3); /* Тень становится розовой */
+}
+
+/* Сами цифры */
+.time-box span {
+    font-size: 42px;
+    font-weight: bold;
+    color: #c25ba8;
+    line-height: 1; /* Чтобы цифры не съезжали по вертикали */
+}
+
+/* Подписи (дней, часов...) */
+.time-box p {
+    margin: 8px 0 0 0;
+    font-size: 15px;
+    color: #777;
+    font-family: Arial, sans-serif;
+}
+
+.coupons-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Заголовки */
+.coupons-title {
+    font-family: "Great Vibes", cursive;
+    font-size: 56px;
+    color: #c25ba8;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.coupons-subtitle {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Сетка для карточек */
+.coupons-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+}
+
+/* --- МАГИЯ 3D ПЕРЕВОРОТА --- */
+
+/* Обертка купона: задает размер и перспективу */
+.coupon-wrapper {
+    width: 250px;
+    height: 350px;
+    perspective: 1000px;
+}
+
+/* Внутренний блок, который будет крутиться */
+.coupon-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Класс переворота (добавляется по клику) */
+.coupon-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+/* Общие стили для обеих сторон (лицо и изнанка) */
+.coupon-front, .coupon-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Скрываем обратную сторону */
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Рубашка (Передняя сторона) */
+.coupon-front {
+    background: linear-gradient(135deg, #c25ba8 0%, #ffb6c1 100%);
+    color: white;
+    border: 3px dashed rgba(255, 255, 255, 0.8);
+}
+
+/* Особая рубашка для джокера */
+.special-front {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    border: 3px solid white;
+}
+
+.front-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.coupon-front p {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Начинка купона (Задняя сторона) */
+.coupon-back {
+    background-color: white;
+    color: #333;
+    border: 2px dashed #c25ba8;
+    transform: rotateY(180deg); /* Изначально перевернута */
+}
+
+.coupon-back .coupon-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.coupon-back h3 {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    color: #c25ba8;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.coupon-back p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    color: #666;
+}
+
+/* Финальный текст в самом низу страницы */
+.footer-text {
+    margin-top: 60px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #888;
+    text-align: center;
+}
